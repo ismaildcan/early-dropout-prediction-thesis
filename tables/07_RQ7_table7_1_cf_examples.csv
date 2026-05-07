@@ -1,0 +1,5 @@
+profile,features_changed,orig_proba,cf_proba,orig_num_sessions,cf_num_sessions,orig_num_active_days,cf_num_active_days,orig_days_since_last_active,cf_days_since_last_active,orig_avg_session_seconds,cf_avg_session_seconds
+Long gap since last active,"num_sessions, num_active_days, num_unique_videos",0.935,0.484,16.0,37.0,1.0,3.5,27.0,27.0,382.9,382.9
+Mixed engagement profile,"num_sessions, num_active_days, num_unique_videos",0.732,0.396,6.0,27.0,3.0,5.5,0.0,0.0,2969.8,2969.8
+Very low engagement,"num_sessions, num_active_days, num_unique_videos…",0.997,0.468,2.0,23.0,1.0,3.5,24.0,24.0,14.5,1271.3
+Declining engagement,"num_sessions, num_active_days, num_unique_videos…",0.846,0.482,21.0,42.0,4.0,6.5,13.0,6.5,576.6,1800.0

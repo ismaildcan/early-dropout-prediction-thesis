@@ -1,0 +1,11 @@
+core_id,n_pairs,dropout_rate
+C_course-v1:TsinghuaX+30240184+sp,14006,0.84
+C_course-v1:TsinghuaX+00740043X_2015_T2+sp,12506,0.852
+C_course-v1:TsinghuaX+30640014X+sp,8401,0.962
+C_course-v1:TsinghuaX+30240243X+sp,8279,0.925
+C_course-v1:MITx+6_00_1x+sp,7582,0.985
+C_course-v1:TsinghuaX+00740123_X+sp,6167,0.929
+C_course-v1:TsinghuaX+00612642X+sp,4600,0.77
+C_course-v1:TsinghuaX+20250103X+sp,4575,0.937
+C_course-v1:TsinghuaX+00740043_2x_2015_T2+sp,4333,0.814
+C_course-v1:TsinghuaX+30700313X+sp,4251,0.842
