@@ -2,6 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
+[![Kaggle Dataset](https://img.shields.io/badge/Kaggle-Dataset-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/datasets/ismaildcan/early-dropout-prediction-mooccube)
 
 Reproducibility repository for the master's thesis
 **“Early Prediction of Student Dropout in Online Learning Using Behavioural
@@ -51,7 +52,10 @@ Full numbers in [`tables/`](tables/) and figures in [`figures/`](figures/).
 │   ├── 05_RQ5_global_individual_shap.ipynb RQ5: global vs. per-student explanations
 │   ├── 06_RQ6_imputation.ipynb           RQ6: robustness to missing data
 │   └── 07_RQ7_counterfactuals.ipynb      RQ7: actionable counterfactuals
-├── cache/                  intermediate artefacts (parquet + pickled models)
+├── scripts/
+│   └── download_data.py    fetch Kaggle companion dataset into cache/
+├── cache/                  parquet feature cache (committed); .pkl model
+│                           artefacts published as GitHub Release assets
 ├── figures/                14 publication-ready PDFs used in the thesis
 ├── tables/                 11 result CSVs used in the thesis
 ├── requirements.txt
@@ -65,21 +69,32 @@ Full numbers in [`tables/`](tables/) and figures in [`figures/`](figures/).
 
 ### 1. Get the data
 
-The raw MOOCCube subset (~2.1 GB of JSON) is **not** redistributed in this
-repository. Download it from the upstream project:
+There are two paths depending on what you want to reproduce.
 
-> MOOCCube: <http://moocdata.cn/data/MOOCCube>
+**Path A — Modelling only (recommended, fastest).** The companion Kaggle
+dataset already contains the curated MOOCCube subset *and* the engineered
+parquet cache (~2.1 GB total, but the parquet alone is only ~57 MB):
 
-This thesis uses a four-file subset of MOOCCube: `user_video_act.json`
-(1.6 GB), `user.json`, `course.json`, `user-course.json`. Place them under
-a folder named `MOOCCube_subset/` next to this repo, or edit `DATA_DIR` in
-`_lib.py`.
+```bash
+python scripts/download_data.py
+```
 
-> **You can skip this step if you only want to reproduce the modelling
-> results** — the parquet cache in [`cache/`](cache/) already contains the
-> feature matrix and labels derived from the raw data. The preprocessing
-> notebook is included for transparency; downstream notebooks load directly
-> from the cache.
+This calls [`kagglehub`](https://github.com/Kaggle/kagglehub) to fetch
+[`ismaildcan/early-dropout-prediction-mooccube`](https://www.kaggle.com/datasets/ismaildcan/early-dropout-prediction-mooccube)
+and copies the four parquet files into `cache/`. You can then run any
+RQ notebook directly without rebuilding from raw JSON.
+
+**Path B — Rebuild from raw MOOCCube.** If you want to verify or modify
+the preprocessing, get the original ~4 GB MOOCCube corpus:
+
+> MOOCCube: <https://github.com/thukg/MOOCCube> (license: CC0-1.0)
+
+This thesis uses a five-file subset of MOOCCube: `user_video_act.json`
+(1.6 GB), `user.json`, `course.json`, `user-course.json`, `video.json`.
+Place them under a folder named `MOOCCube_subset/` next to this repo, or
+edit `DATA_DIR` in `_lib.py`. Then run `notebooks/00_preprocessing.ipynb`
+to rebuild `cache/`. The same five-file subset is also bundled in the
+Kaggle dataset above.
 
 ### 2. Install dependencies
 
@@ -155,17 +170,29 @@ If you use this code or the derived feature cache, please cite the thesis:
 }
 ```
 
-The underlying dataset:
+The companion Kaggle dataset (curated subset + engineered features):
 
 ```bibtex
-@article{yu2020mooccube,
-  title   = {{MOOCCube}: A Large-scale Data Repository for {NLP} Applications
-             in {MOOCs}},
-  author  = {Yu, Jifan and Wang, Gan and Cheng, Qingyang and Hou, Lei and
-             Li, Juanzi and Liu, Jie},
-  journal = {Proceedings of the 58th Annual Meeting of the Association for
-             Computational Linguistics},
-  year    = {2020}
+@misc{demircan2026mooccubedataset,
+  author       = {Demircan, {\.I}smail},
+  title        = {Early Dropout Prediction: {MOOCC}ube Subset (Kaggle dataset)},
+  year         = {2026},
+  publisher    = {Kaggle},
+  howpublished = {\url{https://www.kaggle.com/datasets/ismaildcan/early-dropout-prediction-mooccube}}
+}
+```
+
+The underlying source corpus:
+
+```bibtex
+@inproceedings{yu2020mooccube,
+  title     = {{MOOCC}ube: A Large-scale Data Repository for {NLP} Applications in {MOOC}s},
+  author    = {Yu, Jifan and Luo, Gan and Xiao, Tong and Zhong, Qingyang and
+               Wang, Yuquan and Feng, Wenzheng and Luo, Junyi and Wang, Chenyu and
+               Hou, Lei and Li, Juanzi and Liu, Zhiyuan and Tang, Jie},
+  booktitle = {Proceedings of the 58th Annual Meeting of the Association for
+               Computational Linguistics},
+  year      = {2020}
 }
 ```
 
@@ -173,6 +200,9 @@ The underlying dataset:
 
 ## License
 
-Code and result artefacts are released under the [MIT License](LICENSE).
-The MOOCCube dataset is the property of its authors and is **not**
-redistributed here — see <http://moocdata.cn/data/MOOCCube> for terms.
+- **Code and result artefacts in this repository**: [MIT License](LICENSE).
+- **Companion Kaggle dataset** (`early-dropout-prediction-mooccube`):
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — see the
+  `LICENSE` file inside the Kaggle dataset.
+- **Original MOOCCube corpus**: [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/),
+  released by the MOOCCube authors at <https://github.com/thukg/MOOCCube>.

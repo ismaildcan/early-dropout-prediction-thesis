@@ -2,6 +2,9 @@
 MOOCCube_subset/
 **/MOOCCube_subset/
 
+# --- Trained model artefacts (published as GitHub Release assets) ---
+cache/*.pkl
+
 # --- Python ---
 __pycache__/
 *.py[cod]
